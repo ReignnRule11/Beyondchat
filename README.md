@@ -1,5 +1,7 @@
 # BeyondChat
 
+[![CI](https://github.com/ReignnRule11/Beyondchat/actions/workflows/ci.yml/badge.svg)](https://github.com/ReignnRule11/Beyondchat/actions/workflows/ci.yml)
+
 BeyondChat is a connection platform being designed around clarity, meaningful interaction and user safety.
 
 ## Current stage
