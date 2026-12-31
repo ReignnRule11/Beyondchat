@@ -6,7 +6,7 @@
 **Product owner:** Justus Okoro, Founder & Product Lead  
 **Technical lead:** Maddie, proposed Technical Co-Founder & Development Lead; appointment subject to mutual agreement  
 **Initial delivery form:** Mobile-first Progressive Web App (PWA)  
-**Proposed pilot market:** Nigeria, with Lagos as a candidate first test city  
+**Confirmed first pilot market:** Lagos, Nigeria  
 **Target date:** 31 January 2027 is a provisional planning target, not a committed launch date
 
 ---
@@ -81,8 +81,8 @@ Adults aged 18+ who want to build one or more of the following:
 - Conversation and companionship.
 - Interest-based social relationships.
 
-### Initial market hypothesis
-Start with a controlled Nigeria pilot, potentially concentrated in Lagos. The exact city, audience, age bands within the adult population, and launch size must be chosen after founder interviews and market validation.
+### Confirmed first pilot market
+Lagos, Nigeria is the founder-approved first pilot market. The specific neighbourhood or launch cluster, adult audience composition, cohort size and recruitment channels remain subject to user research and operational feasibility.
 
 Do not market globally until the team can support moderation, user support, legal compliance and reliable product operations in each market entered.
 
@@ -96,14 +96,18 @@ Personas are research constructs, not claims about measured user segments.
 
 ## 5. Product model and information architecture
 
-BeyondChat has four connection modes within one account:
+BeyondChat uses a **hybrid integrated architecture**: one product, one account and shared platform foundations, with distinct connection modes and mode-specific preferences, discovery rules and visibility controls. It is not four separate apps.
+
+The four connection modes are:
 
 1. **Friendship:** Platonic relationships and shared interests.
 2. **Dating:** Romantic intentions, preferences and mutual interest.
 3. **Companionship:** Conversation and shared experiences without presuming romance.
 4. **Communities:** Interest-based groups, activities and social participation.
 
-A user may enable more than one mode, but must be able to set distinct preferences and visibility per mode. A person seeking friendship must not automatically be presented as seeking dating.
+A user may enable more than one mode, but must be able to set distinct preferences and visibility per mode. A person seeking friendship must not automatically be presented as seeking dating. The interface should make mode selection and switching clear without fragmenting the account, connections, safety controls or core messaging experience.
+
+**Release sequencing:** the long-term product architecture accommodates all four modes. The first Lagos pilot activates Friendship and Companionship only. Dating remains unavailable until age assurance, reporting, moderation, escalation and support operations are ready and tested. Communities are staged, beginning with a limited surface only when moderation ownership and capacity are established.
 
 ### Core navigation proposal
 - Home / Discover
@@ -117,7 +121,7 @@ Navigation and mode switching must be validated in mobile usability tests.
 
 ## 6. MVP scope
 
-The MVP is a controlled, invite-led pilot, not a full global social network.
+The MVP is a mobile-first PWA for a controlled, invite-led Lagos pilot, not a full global social network. The product architecture is integrated, while the initial release activates only Friendship and Companionship. PWA-first is the delivery decision; native applications are not part of the initial release.
 
 ### P0 — required for a safe pilot
 **Identity and account**
