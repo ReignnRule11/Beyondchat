@@ -1,29 +1,48 @@
 # BeyondChat
 
-BeyondChat is a proposed trust-first social connection platform for adults, bringing friendship, dating, companionship and interest-based communities into one experience.
+BeyondChat is a connection platform being designed around clarity, meaningful interaction and user safety.
 
-## Project status
+## Current stage
 
-This repository has been created and is being prepared for product discovery and MVP planning. Product scope, launch market, technical architecture, safety operations and commercial assumptions remain subject to validation by the founders.
+The repository now contains the initial Next.js application foundation and product documentation. This is not yet a live matchmaking service.
 
-## Foundational documents
+### Confirmed product direction
 
-- [Product Requirements Document](docs/PRODUCT_REQUIREMENTS_DOCUMENT.md)
-- [Go-to-Market Strategy](docs/GO_TO_MARKET_STRATEGY.md)
+- One integrated platform with distinct Friendship, Dating, Companionship and Communities modes.
+- Lagos, Nigeria is the first pilot market.
+- Friendship and Companionship are the first pilot modes.
+- Dating is deferred until age assurance and safety operations are ready.
+- Essential messaging after mutual connection is intended to remain free.
+- No coins or pay-per-message in the MVP.
 
-## Product principles
+### Initial technical direction
 
-- Essential messaging between mutually connected users remains free.
-- No fabricated users, deceptive engagement or bots impersonating people.
-- Transparent pricing and optional paid value.
-- Privacy, consent, age assurance and safety are foundational.
-- Measure meaningful outcomes rather than maximising time spent.
+- Next.js App Router, React and TypeScript.
+- Tailwind CSS.
+- Neon Postgres for persistence.
+- Vercel is the intended deployment target, subject to technical review.
+- GitHub Actions for lint, type checks, tests and production builds.
 
-## Founders
+Authentication is intentionally not implemented yet. The provider and session architecture must be reviewed by the technical lead before account flows are built. No Neon project, credentials, schema, migrations or production deployment are included in this foundation.
 
-- Justus Okoro — Founder & Product Lead; active product and engineering contributor.
-- Maddie — proposed Technical Co-Founder & Development Lead; appointment and founder terms subject to mutual agreement and formal documentation.
+## Local development
 
-## Current phase
+Requirements: Node.js 26 LTS and npm.
 
-Product definition, user validation, launch strategy and engineering feasibility assessment. No production functionality is claimed to exist yet.
+1. Install dependencies: `npm install`
+2. Copy `.env.example` to `.env.local`.
+3. Add a Neon pooled connection string to `DATABASE_URL` when database-backed features are introduced.
+4. Start the development server: `npm run dev`
+
+Useful checks:
+
+- `npm run lint`
+- `npm run typecheck`
+- `npm test`
+- `npm run build`
+
+Never commit `.env.local`, database credentials or production secrets.
+
+## Documentation
+
+See the `docs/` directory for the product requirements, architecture and authorization blueprint, safety readiness plan, Lagos research kit, user flows, globalization foundation and go-to-market strategy.
