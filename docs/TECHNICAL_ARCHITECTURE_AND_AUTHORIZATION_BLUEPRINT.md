@@ -6,11 +6,11 @@
 
 ## 1. Repository and implementation baseline
 
-The repository currently contains product, GTM, research, UX-flow, safety and globalization documentation. The default branch has no `package.json`; no application framework, dependency lockfile, Supabase project configuration, migrations, test suite or deployed application was found in the inspected paths.
+The repository currently contains product, GTM, research, UX-flow, safety and globalization documentation. The default branch has no `package.json`; no application framework, dependency lockfile, Neon project configuration, migrations, test suite or deployed application was found in the inspected paths.
 
 Therefore:
-- Do not treat Next.js, Supabase, Vercel or any vendor as already installed or configured.
-- Treat the previously discussed Next.js + TypeScript + Supabase + Vercel combination as a candidate stack, not a final commitment.
+- Do not treat Next.js, Neon, Vercel or any authentication provider as already installed or configured.
+- Treat Next.js + TypeScript + Neon Postgres + Vercel as the selected direction, with authentication provider and supporting services still requiring technical review.
 - Before implementation, inspect the complete repository tree, confirm the intended deployment and data-region requirements, and obtain technical-lead approval.
 - Create a minimal runnable vertical slice before expanding feature breadth.
 
@@ -37,15 +37,15 @@ A request must not be trusted merely because it originated from the PWA. Every s
 |---|---|---|
 | Web application | Next.js + TypeScript | Candidate; confirm current stable versions, supported Node version and deployment constraints. |
 | UI styling | Tailwind CSS or similarly lightweight system | Candidate; accessibility and bundle size must be tested on target Android devices. |
-| Database | Managed PostgreSQL, potentially Supabase | Candidate; confirm region, pricing, backup, access model and operational ownership. |
-| Authentication | Managed auth provider, potentially Supabase Auth | Candidate; test recovery, session revocation, age-assurance integration and account deletion. |
+| Database | **Neon Postgres** | Selected by founder; confirm project region, plan, backup/recovery, branching, pooling and operational ownership before provisioning. |
+| Authentication | Separate authentication service/provider; Neon Auth/Better Auth may be evaluated | Not yet selected. Must integrate securely with server-side authorization, session revocation, recovery, age-assurance and account deletion. Neon Postgres is the database choice, not an automatic authentication decision. |
 | Realtime | Database-backed message persistence with realtime delivery where justified | Candidate; persistence and authorization must work independently of socket delivery. |
 | File storage | Private object storage | Candidate; profile media and report evidence need separate access policies and retention rules. |
 | Hosting | Vercel or equivalent | Candidate; confirm data processing, region, build limits, secrets and cost. |
 | Localization | ICU-compatible message catalog and locale-aware formatting | Select only after a small proof of concept covering plurals, parameters, Unicode and RTL. |
 | CI | GitHub Actions | Candidate; require lint, typecheck, unit/integration/security tests and build on pull requests. |
 
-No dependency versions are prescribed here. Pin exact versions and commit the lockfile when the stack is approved. Verify vendor documentation and changelogs immediately before implementation.
+Neon is the selected PostgreSQL provider. No Neon project, database, authentication provider or deployment environment is claimed to exist yet. Pin exact dependency versions and commit the lockfile. For Vercel/serverless request patterns, choose the Neon connection driver based on runtime and query behavior; use pooled connections for normal web traffic and direct connections for migrations or operations requiring session-level behavior. Verify current Neon and hosting documentation immediately before implementation.
 
 ## 4. Domain model — logical entities, not SQL schema
 
@@ -126,23 +126,23 @@ This matrix is the minimum intended policy model. Exact SQL policies must be wri
 
 No row should rely on hiding a button in the UI. Authorization must be enforced at the API and database layers.
 
-## 7. Database and Supabase security requirements (if selected)
+## 7. Neon Postgres and database security requirements
 
-- Enable Row Level Security on every table in an exposed schema.
-- Grant only the minimum table privileges required; remember grants control table reachability while RLS controls row access.
+- Enable PostgreSQL Row Level Security on every table accessible through application-facing database roles.
+- Grant only the minimum table privileges required; PostgreSQL grants control object reachability while RLS controls row access.
 - Write policies by resource and operation, not one generic policy copied across all tables.
-- Use `TO authenticated` and ownership/membership predicates; never use `auth.role()` as an authorization shortcut.
+- Use explicit database roles and ownership/membership predicates. Do not assume Supabase-specific roles or helper functions such as `auth.uid()` exist in Neon.
 - For updates, use both `USING` and `WITH CHECK`; ensure a corresponding SELECT policy exists where required.
-- Never use user-editable `user_metadata` / `raw_user_meta_data` for authorization. Staff roles must be provisioned through a trusted administrative path and protected from client updates.
+- Never use user-editable profile or identity-provider metadata for authorization. Staff roles must be provisioned through a trusted administrative path, represented in server-verified claims or protected database records, and protected from client updates.
 - Never expose service-role or secret keys in browser code, public environment variables or repository history.
-- Treat views as security-sensitive: use invoker security where supported and verify grants/RLS behavior.
-- Prefer invoker-rights database functions. Any exceptional definer-rights function requires isolated schema, explicit authorization checks, restricted execute grants and security review.
+- Treat views as security-sensitive: use `security_invoker` where supported and verify grants/RLS behavior.
+- Prefer invoker-rights database functions. Any exceptional definer-rights function requires an isolated schema, explicit authorization checks, restricted execute grants and security review.
 - Keep storage buckets private by default. Authorize object reads/writes by ownership, purpose and case assignment.
 - Do not use public URLs for private report evidence.
 - Keep message bodies, access tokens, identity documents and sensitive report details out of ordinary logs, analytics and crash telemetry.
 - Add server-side rate limits for auth, discovery actions, messaging, uploads and reports.
 - Test session revocation and account deletion behavior; deleting an auth identity alone must not be assumed to invalidate all existing access tokens immediately.
-- Run database security advisors and inspect actual policies before any production data is introduced.
+- Test RLS policies with separate least-privilege database roles and adversarial cross-user cases before any production data is introduced. Do not assume Supabase-specific advisors or dashboard checks are available.
 
 ## 8. Messaging and realtime design
 
@@ -217,7 +217,7 @@ Each step must ship as a small reviewable pull request with tests and evidence. 
 ## 12. Open decisions before schema implementation
 
 - Confirm frontend framework, deployment provider and supported device/browser baseline.
-- Confirm database/auth provider and data residency requirements.
+- Confirm Neon project region, authentication provider, data residency and cross-border processing requirements.
 - Confirm which party owns cloud accounts, billing, secrets and recovery.
 - Confirm age-assurance provider/approach and what minimal outcome metadata is stored.
 - Confirm profile visibility model and exact mode-specific discovery rules.
