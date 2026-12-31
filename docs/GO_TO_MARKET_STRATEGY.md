@@ -418,3 +418,14 @@ Record important decisions in the repository so that scope and assumptions are t
 ---
 
 **Change control:** This strategy is a working hypothesis. Revise it as primary research, pilot behaviour, safety evidence, cost data and founder decisions become available. Do not present proposed targets as achieved results.
+
+
+## 18. Founder-approved launch direction — 31 December 2026
+
+The founders have confirmed:
+- **First pilot market:** Lagos, Nigeria.
+- **Initial GTM wedge:** Friendship and companionship.
+- **Dating:** Deferred until age assurance, moderation, reporting, escalation and support operations are ready and tested.
+- **Launch model:** Controlled, invite-only pilot, expanding only when meaningful-connection, retention and safety evidence supports it.
+
+Lagos is now the selected first market, not merely a candidate. Specific neighbourhoods, cohort size, recruitment partners and launch date remain open for validation. The friendship/companionship wedge is the agreed starting direction; the precise split between the two modes will be refined through user research.
