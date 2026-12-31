@@ -412,3 +412,14 @@ These sources inform the initial market and safety hypotheses; they do not repla
 ---
 
 **Change control:** This is a working PRD. Product scope, legal assumptions, dates, architecture and launch markets must be revised when user research, engineering estimates or safety review produce new evidence.
+
+
+## 19. Founder-approved launch direction — 31 December 2026
+
+The founders have confirmed the following initial decisions:
+- **First pilot market:** Lagos, Nigeria.
+- **Initial product wedge:** Friendship and companionship.
+- **Dating:** Deferred until age assurance, reporting, moderation, escalation and support operations are ready and tested.
+- **Launch model:** Controlled, invite-only pilot; expansion depends on evidence of meaningful connections and operational readiness.
+
+These decisions replace the corresponding open hypotheses in Sections 4, 6, 15 and 16. The specific neighbourhood, recruitment channels, cohort size and release date remain to be validated.
