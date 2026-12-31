@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const modes = [
   {
     number: "01",
@@ -17,9 +19,9 @@ export default function HomePage() {
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-6xl flex-col px-5 py-6 sm:px-8 sm:py-10">
       <header className="flex items-center justify-between border-b border-[var(--border)] pb-5">
-        <a href="/" aria-label="BeyondChat home" className="text-xl font-semibold tracking-tight">
+        <Link href="/" aria-label="BeyondChat home" className="text-xl font-semibold tracking-tight">
           beyond<span className="text-[var(--accent)]">chat</span>
-        </a>
+        </Link>
         <span className="rounded-full border border-[var(--border)] px-3 py-1 text-xs font-medium text-[var(--muted)]">
           Lagos pilot in preparation
         </span>
