@@ -27,7 +27,7 @@ Authentication is intentionally not implemented yet. The provider and session ar
 
 ## Local development
 
-Requirements: Node.js 26 LTS and npm.
+Requirements: Node.js 24 LTS or newer supported LTS release and npm.
 
 1. Install dependencies: `npm install`
 2. Copy `.env.example` to `.env.local`.
