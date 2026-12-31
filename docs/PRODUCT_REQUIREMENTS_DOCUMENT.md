@@ -355,14 +355,14 @@ Never charge for blocking, reporting, privacy controls, account deletion or esse
 Initial proposal:
 - Next.js and TypeScript.
 - Responsive PWA.
-- Supabase PostgreSQL and Auth, with Realtime only where justified.
+- Neon Postgres as the database; authentication provider selected separately after technical review. Evaluate Neon Auth/Better Auth and alternatives rather than assuming database hosting includes the required identity and session controls.
 - Server-side application logic and authorisation.
 - Vercel or another host selected after cost, region, reliability and data-processing review.
 - GitHub, protected main branch, feature branches and pull requests.
 - CI for linting, type checks, tests and production build.
 - Version-controlled database migrations and RLS tests.
 
-This is a proposal, not a locked architecture. Maddie should assess alternatives, operational costs, vendor constraints and data-residency implications before implementation.
+Neon Postgres is the founder-selected database direction. The remaining architecture—including authentication, realtime delivery, file storage, deployment host, data region, connection strategy and operational cost—requires technical-lead review before implementation.
 
 ## 15. Delivery approach and gates
 
