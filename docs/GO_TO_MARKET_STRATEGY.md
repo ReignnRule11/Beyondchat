@@ -93,7 +93,7 @@ The founders may choose a different sequence if research shows stronger demand e
 
 ### 4.1 Positioning statement
 
-For adults who want more intentional social connections, BeyondChat is a trust-first connection platform that lets people choose whether they are looking for friendship, dating, companionship or communities, and communicate with mutual connections without coin-based message charges.
+For adults who want more intentional social connections, BeyondChat is one integrated trust-first platform with distinct Friendship, Dating, Companionship and Communities modes. It shares one account and core platform while keeping intent, preferences and visibility distinct by mode. Essential mutual messaging has no coin-based message charge.
 
 Unlike platforms that blur intentions or make users uncertain about the cost of interaction, BeyondChat aims to make intent, safety controls and pricing understandable from the beginning.
 
@@ -422,10 +422,12 @@ Record important decisions in the repository so that scope and assumptions are t
 
 ## 18. Founder-approved launch direction — 31 December 2026
 
-The founders have confirmed:
+The founder has confirmed:
+- **Platform model:** one integrated BeyondChat experience with distinct Friendship, Dating, Companionship and Communities modes.
+- **Initial delivery:** mobile-first PWA.
 - **First pilot market:** Lagos, Nigeria.
-- **Initial GTM wedge:** Friendship and companionship.
+- **Initial GTM wedge:** Friendship and Companionship.
 - **Dating:** Deferred until age assurance, moderation, reporting, escalation and support operations are ready and tested.
 - **Launch model:** Controlled, invite-only pilot, expanding only when meaningful-connection, retention and safety evidence supports it.
 
-Lagos is now the selected first market, not merely a candidate. Specific neighbourhoods, cohort size, recruitment partners and launch date remain open for validation. The friendship/companionship wedge is the agreed starting direction; the precise split between the two modes will be refined through user research.
+Lagos is the selected first market. Specific neighbourhoods, cohort size, recruitment partners and launch date remain open for validation. The friendship/companionship wedge is the agreed starting direction; the precise split between the two modes will be refined through user research. The integrated architecture is the long-term product model, not a commitment to launch every mode at once: Dating remains gated on safety readiness, and Communities are staged.
