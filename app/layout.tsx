@@ -1,16 +1,26 @@
 import type { Metadata, Viewport } from "next";
+import { NextIntlClientProvider, hasLocale } from "next-intl";
+import {
+  getLocale,
+  getMessages,
+  getTranslations,
+} from "next-intl/server";
+import { getDirection, supportedLocales } from "@/lib/i18n/config";
 import "./globals.css";
 
-export const metadata: Metadata = {
-  title: {
-    default: "BeyondChat — Meaningful connection, on your terms",
-    template: "%s | BeyondChat",
-  },
-  description:
-    "A connection platform being designed around friendship, companionship, clarity and trust.",
-  applicationName: "BeyondChat",
-  robots: { index: false, follow: false },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const t = await getTranslations("Metadata");
+
+  return {
+    title: {
+      default: t("title"),
+      template: "%s | BeyondChat",
+    },
+    description: t("description"),
+    applicationName: "BeyondChat",
+    robots: { index: false, follow: false },
+  };
+}
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -18,12 +28,25 @@ export const viewport: Viewport = {
   themeColor: "#fbfaf8",
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  const requestedLocale = await getLocale();
+  const locale = hasLocale(supportedLocales, requestedLocale)
+    ? requestedLocale
+    : supportedLocales[0];
+
+  const messages = await getMessages();
+
   return (
-    <html lang="en">
-      <body>{children}</body>
+    <html lang={locale} dir={getDirection(locale)}>
+      <body>
+        <NextIntlClientProvider locale={locale} messages={messages}>
+          {children}
+        </NextIntlClientProvider>
+      </body>
     </html>
   );
 }
