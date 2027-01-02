@@ -1,0 +1,53 @@
+{
+  "Home": {
+    "homeLink": "BeyondChat home",
+    "pilotStatus": "Lagos pilot in preparation",
+    "eyebrow": "Connection, without the games",
+    "headline": "Real connection starts with being clear.",
+    "introduction": "Choose the kind of connection you want. Meet through mutual interest. Build conversations around people, not coins.",
+    "pilotModes": "Friendship and companionship are the first pilot modes.",
+    "panelTitle": "A more intentional way to meet",
+    "friendship": "Friendship",
+    "friendshipDescription": "Meet people who share your interests, values and appetite for genuine conversation.",
+    "companionship": "Companionship",
+    "companionshipDescription": "Find mutually understood company, with expectations made clear from the beginning.",
+    "earlyStageNotice": "This is an early product foundation, not an active matchmaking service. Accounts, discovery and messaging are not available yet.",
+    "footer": "BeyondChat · Built around clarity, choice and respect.",
+    "initialMarket": "Initial market: Lagos, Nigeria"
+  },
+  "Auth": {
+    "home": "Home",
+    "developmentEnvironment": "Development environment",
+    "title": "Authentication test",
+    "description": "This private proof of concept tests passwordless email authentication with Neon Managed Better Auth.",
+    "testWarning": "Test environment only. Sign-up is enabled in the connected Neon project. Verifying an OTP may create a test account. Do not use real user data.",
+    "checkingSession": "Checking authentication session...",
+    "sessionConfirmed": "Session confirmed",
+    "authenticatedEmail": "Authenticated email",
+    "signingOut": "Signing out...",
+    "signOut": "Sign out",
+    "testEmailAddress": "Test email address",
+    "emailPlaceholder": "you@example.com",
+    "requestingCode": "Requesting code...",
+    "sendCode": "Send verification code",
+    "codeRequestedFor": "Code requested for {email}",
+    "verificationCode": "Six-digit verification code",
+    "otpPlaceholder": "000000",
+    "verifying": "Verifying...",
+    "verifyAndSignIn": "Verify and sign in",
+    "useAnotherEmail": "Use another email",
+    "requestError": "Unable to request a verification code. Please try again.",
+    "verificationError": "Verification failed. Check the code, request a new one if necessary, and try again.",
+    "sessionCheckError": "Unable to check the current session.",
+    "sessionConfirmationError": "The code was accepted, but no active session could be confirmed. Please try again.",
+    "signOutError": "Sign-out failed. Please try again.",
+    "genericError": "The request could not be completed. Please try again.",
+    "codeSentNotice": "If this address is eligible, a verification code will be delivered. Check your inbox and spam folder.",
+    "signedOutNotice": "You have signed out.",
+    "footer": "BeyondChat · Local authentication proof of concept · Not a public registration service."
+  },
+  "Metadata": {
+    "title": "BeyondChat — Meaningful connection, on your terms",
+    "description": "A connection platform being designed around friendship, companionship, clarity and trust."
+  }
+}
